@@ -235,4 +235,4 @@ O projeto apresenta a estrutura visual e as principais interfaces de uma loja vi
 
 ## Licença
 
-Nenhuma licença foi especificada até o momento.
+Nenhuma licença foi especificada até o momento
