@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seu Carrinho — Beleza & Bolso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design-tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: var(--space-6);
+      padding: var(--space-6);
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+    }
+    .cart-item__image {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--color-rose-200) 0%, var(--color-rose-400) 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .cart-item__info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .cart-item__name {
+      font-family: var(--font-ui);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-heading);
+    }
+    .cart-item__variant {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    .cart-item__price {
+      font-family: var(--font-ui);
+      font-weight: var(--weight-bold);
+      color: var(--color-primary);
+    }
+    .cart-item__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .cart-item__remove {
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+    .cart-item__remove:hover {
+      color: var(--color-primary);
+    }
+    .cart-summary {
+      position: sticky;
+      top: 90px;
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+    }
+    .cart-summary__title {
+      font-family: var(--font-ui);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-6);
+    }
+    .cart-summary__row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--space-3) 0;
+      font-size: var(--text-sm);
+    }
+    .cart-summary__row--total {
+      border-top: 1px solid var(--color-border-light);
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      font-weight: var(--weight-bold);
+      font-size: var(--text-base);
+    }
+    .cart-summary__total {
+      font-family: var(--font-ui);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-bold);
+      color: var(--color-primary);
+    }
+    .cart-progress {
+      margin-top: var(--space-6);
+      padding: var(--space-4);
+      background: var(--color-bg-soft);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .cart-progress__text {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+    .cart-progress__bar {
+      height: 8px;
+      background: var(--color-border-light);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .cart-progress__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+      border-radius: var(--radius-full);
+      width: 65%;
+    }
+    @media (max-width: 768px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+      }
+      .cart-item__actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Beleza <span>&</span> Bolso</a>
+      <nav class="header__nav">
+        <a href="catalog.html">Catálogo</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">Sobre</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+      <div class="header__actions">
+        <a href="cart.html" class="header__cart" aria-label="Carrinho">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="header__cart-count">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Seu carrinho</h1>
+    </div>
+  </section>
+
+  <!-- Cart Content -->
+  <section class="section">
+    <div class="container">
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <!-- Item 1 -->
+          <div class="cart-item">
+            <div class="cart-item__image">💄</div>
+            <div class="cart-item__info">
+              <span class="cart-item__name">Batom Matte Longa Duração</span>
+              <span class="cart-item__variant">Cor: Rose Petal</span>
+              <span class="cart-item__price">R$ 19,90</span>
+            </div>
+            <div class="cart-item__actions">
+              <button class="cart-item__remove">✕ Remover</button>
+              <div class="quantity-selector">
+                <button type="button">−</button>
+                <input type="number" value="1" min="1">
+                <button type="button">+</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="cart-item">
+            <div class="cart-item__image" style="background: linear-gradient(135deg, var(--color-lavender-200) 0%, var(--color-lavender-300) 100%);">🧴</div>
+            <div class="cart-item__info">
+              <span class="cart-item__name">Sérum Hidratante Vitamina C</span>
+              <span class="cart-item__variant">Tamanho: 30ml</span>
+              <span class="cart-item__price">R$ 34,90</span>
+            </div>
+            <div class="cart-item__actions">
+              <button class="cart-item__remove">✕ Remover</button>
+              <div class="quantity-selector">
+                <button type="button">−</button>
+                <input type="number" value="1" min="1">
+                <button type="button">+</button>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-4);">
+            <a href="catalog.html" style="font-family: var(--font-ui); font-size: var(--text-sm); font-weight: var(--weight-medium);">
+              ← Continuar comprando
+            </a>
+          </div>
+        </div>
+        
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+          <h2 class="cart-summary__title">Resumo do pedido</h2>
+          
+          <div class="cart-summary__row">
+            <span>Subtotal (2 itens)</span>
+            <span>R$ 54,80</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Frete</span>
+            <span style="color: var(--color-text-muted);">Calculado no checkout</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Total</span>
+            <span class="cart-summary__total">R$ 54,80</span>
+          </div>
+          
+          <div class="cart-progress">
+            <p class="cart-progress__text">Faltam R$ 25,10 para ganhar <strong>frete grátis!</strong></p>
+            <div class="cart-progress__bar">
+              <div class="cart-progress__fill"></div>
+            </div>
+          </div>
+          
+          <a href="checkout.html" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-6);">
+            Finalizar compra
+          </a>
+          
+          <div style="margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border-light);">
+            <p style="font-size: var(--text-sm); color: var(--color-text-muted); text-align: center;">
+              🔒 Pagamento seguro<br>
+              🚚 Entrega em 3-7 dias úteis<br>
+              🔄 Troca em até 7 dias
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Beleza & Bolso. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

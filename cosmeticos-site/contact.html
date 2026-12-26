@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fale com a Beleza & Bolso. Tire suas dúvidas, faça sugestões ou só venha bater um papo.">
+  <title>Contato — Beleza & Bolso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design-tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+    .contact-form {
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+    .contact-form__title {
+      font-family: var(--font-ui);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-6);
+    }
+    .faq-section {
+      margin-top: var(--space-12);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--color-border-light);
+      padding: var(--space-6) 0;
+    }
+    .faq-item__question {
+      font-family: var(--font-ui);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-3);
+      color: var(--color-text-heading);
+    }
+    .faq-item__answer {
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+    .contact-info {
+      margin-top: var(--space-8);
+    }
+    .contact-info__item {
+      display: flex;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .contact-info__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary-lighter);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .contact-info__label {
+      font-family: var(--font-ui);
+      font-weight: var(--weight-medium);
+      margin-bottom: var(--space-1);
+    }
+    .contact-info__value {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    .social-links {
+      display: flex;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    .social-link {
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary-lighter);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all var(--transition-fast);
+    }
+    .social-link:hover {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Beleza <span>&</span> Bolso</a>
+      <nav class="header__nav">
+        <a href="catalog.html">Catálogo</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">Sobre</a>
+        <a href="contact.html">Contato</a>
+      </nav>
+      <div class="header__actions">
+        <a href="cart.html" class="header__cart" aria-label="Carrinho">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="header__cart-count">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Fale com a gente</h1>
+      <p class="page-header__subtitle">Tire suas dúvidas, faça sugestões ou só vem bater um papo.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Form -->
+        <div class="contact-form">
+          <h2 class="contact-form__title">Envie sua mensagem</h2>
+          
+          <form>
+            <div class="form-group">
+              <label class="form-label">Nome *</label>
+              <input type="text" class="form-input" placeholder="Seu nome" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">E-mail *</label>
+              <input type="email" class="form-input" placeholder="seu@email.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Assunto *</label>
+              <select class="form-select" required>
+                <option value="">Selecione</option>
+                <option>Dúvida</option>
+                <option>Sugestão</option>
+                <option>Reclamação</option>
+                <option>Parceria</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Mensagem *</label>
+              <textarea class="form-textarea" placeholder="Escreva sua mensagem aqui..." required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Enviar mensagem
+            </button>
+          </form>
+        </div>
+        
+        <!-- Info -->
+        <div>
+          <!-- FAQ -->
+          <div class="faq-section" style="margin-top: 0;">
+            <h2 style="margin-bottom: var(--space-6);">Perguntas frequentes</h2>
+            
+            <div class="faq-item">
+              <h3 class="faq-item__question">Como faço para rastrear meu pedido?</h3>
+              <p class="faq-item__answer">
+                Você recebe um e-mail com o código de rastreamento assim que o pedido é despachado. 
+                Também pode acompanhar pelo link "Meus Pedidos" na sua conta.
+              </p>
+            </div>
+            
+            <div class="faq-item">
+              <h3 class="faq-item__question">Vocês fazem troca?</h3>
+              <p class="faq-item__answer">
+                Sim! Você tem até 7 dias após o recebimento para solicitar troca. 
+                O produto deve estar lacrado e em perfeitas condições.
+              </p>
+            </div>
+            
+            <div class="faq-item">
+              <h3 class="faq-item__question">Qual o prazo de entrega?</h3>
+              <p class="faq-item__answer">
+                De 3 a 7 dias úteis, dependendo da sua região. Capitais e regiões metropolitanas 
+                costumam receber mais rápido.
+              </p>
+            </div>
+            
+            <div class="faq-item">
+              <h3 class="faq-item__question">Posso cancelar o pedido?</h3>
+              <p class="faq-item__answer">
+                Sim, até 24 horas após a confirmação. Após esse prazo, o pedido já entra em 
+                preparação e não é mais possível cancelar.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Contact Info -->
+          <div class="contact-info">
+            <h3 style="margin-bottom: var(--space-6);">Outros canais</h3>
+            
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📧</div>
+              <div>
+                <p class="contact-info__label">E-mail</p>
+                <p class="contact-info__value">contato@belezabols.com.br</p>
+              </div>
+            </div>
+            
+            <div class="contact-info__item">
+              <div class="contact-info__icon">💬</div>
+              <div>
+                <p class="contact-info__label">WhatsApp</p>
+                <p class="contact-info__value">(11) 99999-0000</p>
+              </div>
+            </div>
+            
+            <div class="contact-info__item">
+              <div class="contact-info__icon">🕐</div>
+              <div>
+                <p class="contact-info__label">Horário de atendimento</p>
+                <p class="contact-info__value">Seg a Sex, 9h às 18h</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Social -->
+          <div style="margin-top: var(--space-8);">
+            <h3 style="margin-bottom: var(--space-4);">Redes sociais</h3>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram">📷</a>
+              <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+              <a href="#" class="social-link" aria-label="Facebook">👥</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Beleza & Bolso. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
